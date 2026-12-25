@@ -835,14 +835,17 @@ body.dui-plus-theme #window > .menu-container .menubutton.round {
 	font-family: var(--plus-main) !important;
 }
 
-/* 高级菜单里的下拉选项：宽度跟着内容走（带样张的本来三张一行，靠窗口右边时会被挤成一列），换成和菜单一样的暗金底 */
-#window > .menu-container ~ .popup-container > .menu {
+/*
+ * 高级菜单里的下拉选项：宽度跟着内容走（带样张的本来三张一行，靠窗口右边时会被挤成一列），换成和菜单一样的暗金底。
+ * 弹层由 host.js 加上类名来认：写成“菜单 ~ 弹层 … div”，#window 里每进出一个节点，全桌的 div 都要重算一遍样式
+ */
+#window > .plus-menu-drop > .menu {
 	width: max-content;
 	max-width: calc(100% - 20px);
 	box-sizing: border-box;
 }
 
-body.dui-plus-theme #window > .menu-container ~ .popup-container > .menu {
+body.dui-plus-theme #window > .plus-menu-drop > .menu {
 	border-radius: 8px;
 	background: linear-gradient(180deg, #3a2114, #1d0f08) !important;
 	box-shadow:
@@ -853,7 +856,7 @@ body.dui-plus-theme #window > .menu-container ~ .popup-container > .menu {
 	font-family: var(--plus-main);
 }
 
-body.dui-plus-theme #window > .menu-container ~ .popup-container > .menu:not(.visual) > div:hover {
+body.dui-plus-theme #window > .plus-menu-drop > .menu:not(.visual) > div:hover {
 	background: rgba(226, 178, 92, 0.2);
 	color: #ffe6a6;
 }
