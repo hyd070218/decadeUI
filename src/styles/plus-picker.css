@@ -484,3 +484,10 @@
 	margin: 2px 0 10px;
 	font-size: 15.5px;
 }
+
+/* 窗口窄时页签一排放不下，只留名字 */
+@media (max-width: 1240px) {
+	.plus-panel-picker .plus-tab small {
+		display: none;
+	}
+}

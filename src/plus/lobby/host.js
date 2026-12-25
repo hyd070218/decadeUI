@@ -69,7 +69,9 @@ const BOOT = (() => {
 function wantLobby() {
 	if (!lobbyEnabled()) return false;
 	if (safeSession.get(GOTO_LOBBY_KEY) === "1") return true;
-	return !BOOT.directStart && !BOOT.reloaded;
+	if (BOOT.directStart) return false;
+	// 触屏设备第一次打开时，本体问完“是否切换到触屏模式”会自己刷新一次；还没见过大厅的照样先进大厅
+	return !BOOT.reloaded || !lib.config[PLUS_KEYS.lobbySeen];
 }
 
 /** 牌局内刷新（换模式、再来一局）时，遮罩上写的模式名 */
@@ -378,6 +380,7 @@ export function maybeShowLobbyOverlay(mountLobby) {
 			ui.click.menuTab("选项");
 		}
 	};
+	if (!lib.config[PLUS_KEYS.lobbySeen]) game.saveConfig(PLUS_KEYS.lobbySeen, true);
 	mounted = mountLobby(root, { context: "overlay", close, openMenu });
 	// 大厅画好后再撤掉开屏遮罩，并在空闲片刻后静默预建系统菜单，保证点击「系统设置」秒开无卡顿
 	requestAnimationFrame(() =>

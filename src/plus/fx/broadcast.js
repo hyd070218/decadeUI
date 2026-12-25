@@ -2,7 +2,7 @@
  * @fileoverview 技能播报：发动技能时不再把技能名盖在武将脸上
  * @description
  * 对照官方《三国杀十周年》牌桌：技能名写在牌桌中央上方的一行字里（“唐姬 发动了 节烈”），武将卡面只亮一圈金框。
- * - 技能（本体 Player.prototype.trySkillAnimate 里弹出的字）→ 中央播报；接连发动时最多并排三行，旧的往上让；
+ * - 技能（本体 Player.prototype.trySkillAnimate 里弹出的字）→ 中央播报；接连发动时最多两行，旧的往上让一行；
  *   限定技、觉醒技、使命技用带小半身像的加宽条幅；
  * - 其它弹字（判定生效、拼点胜负、质疑、选了哪一项……）→ 座位外沿的一块小牌：顶排在卡下方，两侧在靠牌桌中间的一侧，
  *   自己在卡上方，都不压立绘；
@@ -14,15 +14,15 @@ import { lib, game, ui, get } from "noname";
 import { h, plain, setCharacterImage } from "../dom.js";
 import { plusOn } from "../keys.js";
 
-const MAX_ROWS = 3;
+const MAX_ROWS = 2;
 const ROW_H = 38;
 const GRAND_H = 74;
 const LIFE = 1900;
 const GRAND_LIFE = 2300;
 /** 流程提示，牌桌上已经有别的方式表示 */
 const SKIP = new Set(["回合开始", "弃牌阶段"]);
-/** 播报条离牌桌顶端的距离：正好在顶排座位号下面 */
-const HOME_TOP = 250;
+/** 播报条下沿比牌桌正中高这么多：打出去的牌摆在正中，紧贴在它们上面 */
+const ABOVE_CENTER = 59;
 
 let box = null;
 /** @type {Array<{ node: HTMLElement, key: string, grand: boolean, timer: number, times: number }>} */
@@ -40,30 +40,33 @@ const isGrand = skill => {
 
 /* ---------------- 中央播报 ---------------- */
 
+const heightOf = row => (row.grand ? GRAND_H : ROW_H) + 4;
+
+/** 最新的一行贴着下沿，旧的依次往上 */
 function layout() {
 	let y = 0;
-	for (const row of rows) {
+	for (const row of [...rows].reverse()) {
+		y -= heightOf(row);
 		row.node.style.translate = `0 ${y}px`;
-		y += (row.grand ? GRAND_H : ROW_H) + 4;
 	}
-	return y;
 }
 
 /** 牌桌中间摊着弹窗时挪到弹窗上沿之上，不压标题和选项 */
 export function settleCast() {
 	if (!box || !rows.length) return;
-	const need = rows.reduce((sum, row) => sum + (row.grand ? GRAND_H : ROW_H) + 4, 0);
+	const need = rows.reduce((sum, row) => sum + heightOf(row), 0);
 	const zoom = game.documentZoom || 1;
-	const base = ui.arena.getBoundingClientRect().top;
-	let top = HOME_TOP;
+	const arena = ui.arena.getBoundingClientRect();
+	const base = arena.top;
+	let bottom = arena.height / zoom / 2 - ABOVE_CENTER;
 	for (const dialog of document.querySelectorAll("#arena > .dialog:not(.hidden):not(.removing):not(.prompt)")) {
 		const rect = dialog.getBoundingClientRect();
 		if (!rect.height) continue;
 		const from = (rect.top - base) / zoom;
 		const to = (rect.bottom - base) / zoom;
-		if (from < top + need && to > top) top = Math.max(-8, from - need - 4);
+		if (from < bottom && to > bottom - need) bottom = Math.max(need - 8, from - 4);
 	}
-	box.style.top = `${Math.round(top)}px`;
+	box.style.top = `${Math.round(bottom)}px`;
 }
 
 function dropRow(row) {
@@ -109,7 +112,8 @@ export function announce(player, text, { grand = false } = {}) {
 	const line = h("div.plus-cast-line", null, [h("b", { text: mine ? "你" : who }), h("span", { text: "发动了" }), h("em", { text })]);
 	const node = h(`div.plus-cast-row${grand ? ".grand" : ""}${mine ? ".mine" : ""}`, { dataset: { group: player.group || "" } }, [h("div.plus-cast-ink"), grand ? setCharacterImage(h("div.plus-cast-img"), player.name1 || player.name) : null, line]);
 	const row = { node, key, grand, timer: 0, times: 1 };
-	while (rows.length >= MAX_ROWS) dropRow(rows[0]);
+	// 大条幅占两行高，出来时把旧的都收掉
+	while (rows.length >= (grand ? 1 : MAX_ROWS)) dropRow(rows[0]);
 	rows.push(row);
 	layout();
 	box.appendChild(node);

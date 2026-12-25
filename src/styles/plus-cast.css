@@ -8,10 +8,11 @@
 #arena > .plus-cast {
 	position: absolute;
 	left: 50%;
-	top: 250px;
+	top: 290px;
 	width: 0;
 	height: 0;
-	z-index: 95;
+	/* 压在牌和座位上，但让在十周年UI 的限定技全屏动画（z-index 7）下面 */
+	z-index: 6;
 	pointer-events: none;
 	--cast-ink: 20, 12, 7;
 }

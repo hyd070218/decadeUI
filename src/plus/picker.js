@@ -43,7 +43,8 @@ function commit(dialog, ids) {
 	}
 	_status.clicked = false;
 	if (ui.selected.buttons.length === ids.length) {
-		ui.click.ok();
+		// 要把按钮交给它，不然本体不收「确定」，会一直留在牌桌上
+		ui.click.ok(ui.confirm?.node?.ok);
 		return;
 	}
 	// 本体不收（模式另有限制）：退回来重选
