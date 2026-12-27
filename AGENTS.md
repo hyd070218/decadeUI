@@ -1,6 +1,6 @@
-# AGENTS.md
+# AGENTS.md — 后续 AI 制作更新必读
 
-给反重力、Codex、Claude 等所有 AI 工具看的约定。
+反重力、Codex、Claude 等所有 AI 工具，动手前先读完这一页。
 
 本仓库是《三国杀十周年定制版》的界面部分（大厅、牌桌、按钮、武将图鉴、特效），fork 自 zziyoo/decadeUI。游戏本体在 [hyd070218/noname](https://github.com/hyd070218/noname)，那边 `apps/core/extension/十周年UI/` 是本仓库的副本。
 
