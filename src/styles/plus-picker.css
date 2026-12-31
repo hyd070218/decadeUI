@@ -97,6 +97,11 @@
 	opacity: 0.42;
 }
 
+/* 武将包有几十个，点了也没人的不列 */
+[data-group="pack"] .plus-chip.none:not(.on) {
+	display: none;
+}
+
 .plus-chip.on {
 	border-color: #7d3414;
 	background: linear-gradient(180deg, #a5472a, #7b2a14);

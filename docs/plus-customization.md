@@ -345,7 +345,7 @@ noname 仓库把整个游戏发布成网页版（见它的 `scripts/custom/web/`
 大厅第五块牌匾「一打七」，用来试一名武将到底有多强：自己先手当主公，对面七名全是反贼，身份一开始就亮明，击倒全部七人算赢。
 
 1. **底子是本体的身份局**，只包装 `game.chooseCharacter`：打开标记、又是八人经典身份局时，换成自己的选将流程，其余（主公先手、八人局主公体力上限加 1、击倒反贼摸三张牌、胜负判定）全用本体的。规则一个字没改，所以武将技能在这里和在经典场里表现一样。
-2. **标记** `extension_十周年UI_plusSiege`：开着时记的是经典场原来选的人数（`"8"` / `"5"`），关着是 `false`。一打七要占用身份局的人数，进经典场时按这个还原（`lobby/host.js` 的 `applyModeOptions`）。
+2. **标记** `extension_十周年UI_plusSiege`：开着时记的是经典场原来选的人数（`"8"` / `"5"`），关着是 `false`。一打七要占用身份局的人数，进经典场时按这个还原（`lobby/host.js` 的 `applyModeOptions`）。要读写经典场的人数，用 `identityNumber()` / `saveIdentityNumber()`，不要直接碰 `player_number`。
 3. **对手**：大厅里选「随机七将」或「指定七将」，记在 `extension_十周年UI_plusSiegeFoe`。指定时多一步整屏选将（`picker.js` 的 `pickTeam`），右下角是七个位置，点头像上的叉去掉，「随机补满」补齐剩下的，上次选的七名记在 `extension_十周年UI_plusSiegeTeam`，下回直接带出来。七名的座次每局打乱。
 4. **结算**：身份写「你 / 敌将」，右栏写击倒几名、打出多少伤害、这名武将一共打过几局赢几局。「原班再战」八名武将都不换（`planTeam`，存在 sessionStorage，用一次就清）。
 5. **战绩**：`store.js` 的 `profile.siege`，按武将记 `{ games, wins, best, damage }`。官阶战绩页右栏最上面是「一打七强度榜」，先比胜率，再比一局最多击倒几名，再比一局最多打出多少伤害。认输、托管也算一局。

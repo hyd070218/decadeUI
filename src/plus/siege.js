@@ -30,6 +30,14 @@ export const saveSiegeKind = kind => game.saveConfig(PLUS_KEYS.siegeFoe, kind);
 
 /** 身份局下次按不按一打七开 */
 export const siegeOn = () => !!lib.config[PLUS_KEYS.siege];
+
+/** 经典场几个人。一打七开着时占了身份局的人数，经典场的记在标记里 */
+export const identityNumber = () => String(lib.config[PLUS_KEYS.siege] || lib.config.mode_config?.identity?.player_number || 8);
+export function saveIdentityNumber(number) {
+	if (siegeOn()) game.saveConfig(PLUS_KEYS.siege, number);
+	else game.saveConfig("player_number", number, "identity");
+}
+
 /** 正在打的这一局：{ mine, team }，开局时用的武将（有的武将中途会换人）；不是一打七就是 null */
 let roster = null;
 export const isSiege = () => !!roster;

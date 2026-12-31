@@ -16,8 +16,7 @@ import { factionEmblem, rarityBadge } from "../emblem.js";
 import { playSound, unlockAudioOnGesture } from "../audio.js";
 import { planSortie } from "../sortie.js";
 import { FOE_KINDS, TURN_ORDERS, foeKind, saveFoeKind, saveTurnOrder, turnOrder } from "../duel.js";
-import { SIEGE_KINDS, saveSiegeKind, siegeKind, siegeOn } from "../siege.js";
-import { PLUS_KEYS } from "../keys.js";
+import { SIEGE_KINDS, identityNumber, saveSiegeKind, siegeKind, siegeOn } from "../siege.js";
 import { warmCatalog } from "../catalog.js";
 import { createParticles } from "./particles.js";
 import { enterMode } from "./host.js";
@@ -254,8 +253,7 @@ export function mountLobby(root, host) {
 
 	/* ---------------- 官方标志性：横向金丝模式切换带 ---------------- */
 	let activeMode = TAB_OF_MODE[lib.config.mode] || (siegeOn() ? "siege" : "identity");
-	// 上次打的是一打七时，经典场的人数记在另一处
-	const readIdentityPlayers = () => (Number(lib.config[PLUS_KEYS.siege] || lib.config.mode_config?.identity?.player_number) === 5 ? 5 : 8);
+	const readIdentityPlayers = () => (identityNumber() === "5" ? 5 : 8);
 	const readDdzStyle = () => {
 		const raw = lib.config.mode_config?.doudizhu?.doudizhu_mode || "normal";
 		return DDZ_STYLES.some(([id]) => id === raw) ? raw : "normal";

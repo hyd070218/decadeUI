@@ -11,6 +11,7 @@
 import { lib, game, ui, get, _status } from "noname";
 import { PLUS_KEYS, LOBBY_SPLASH_ID, plusOn } from "../keys.js";
 import { hideCover, leaveThen, revealTable, showCover } from "./curtain.js";
+import { identityNumber } from "../siege.js";
 
 const GOTO_LOBBY_KEY = "dui-plus-goto-lobby";
 
@@ -102,7 +103,7 @@ function applyModeOptions(key, options = {}) {
 		const before = lib.config[PLUS_KEYS.siege];
 		if (!!before !== on) {
 			// 一打七要占用身份局的人数，经典场原来几个人先记下
-			game.saveConfig(PLUS_KEYS.siege, on && String(lib.config.mode_config?.identity?.player_number || 8));
+			game.saveConfig(PLUS_KEYS.siege, on && identityNumber());
 			changed = true;
 		}
 		set("identity_mode", "normal", "identity");
