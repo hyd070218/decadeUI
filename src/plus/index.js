@@ -50,6 +50,7 @@ import { setupCardFace } from "./cardFace.js";
 import { setupTable } from "./table.js";
 import { setupPerf } from "./perf.js";
 import { setupGuard } from "./guard/index.js";
+import { setupBrain } from "./brain/index.js";
 import { keepSpineRect } from "./rect.js";
 import { playSound } from "./audio.js";
 import { setupClicks, setupTableClicks } from "./clicks.js";
@@ -80,6 +81,7 @@ const start = () => {
 	}
 	started = true;
 	step("牌局护航", setupGuard);
+	step("人机头脑", setupBrain);
 	step("等比适配", applyFit);
 	document.body.classList.toggle("dui-plus", plusOn(lib, "polish"));
 	document.body.classList.toggle("dui-plus-choose", plusOn(lib, "choose"));
